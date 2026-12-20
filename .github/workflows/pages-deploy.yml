@@ -1,6 +1,3 @@
-cd ~/flydrone
-mkdir -p .github/workflows
-cat << 'EOF' > .github/workflows/pages-deploy.yml
 name: Deploy Pages with LFS
 
 on:
@@ -25,4 +22,3 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./
           publish_branch: gh-pages
-EOF
