@@ -1,14 +1,28 @@
+cd ~/flydrone
+mkdir -p .github/workflows
+cat << 'EOF' > .github/workflows/pages-deploy.yml
+name: Deploy Pages with LFS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write  # 关键：允许 Action 推送 gh-pages 分支
     steps:
       - uses: actions/checkout@v4
         with:
           lfs: true
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./
+          publish_branch: gh-pages
+EOF
