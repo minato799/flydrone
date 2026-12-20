@@ -1,10 +1,8 @@
-name: Deploy Pages with LFS
-on:
-  push:
-    branches: [main]
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # 关键：允许 Action 推送 gh-pages 分支
     steps:
       - uses: actions/checkout@v4
         with:
